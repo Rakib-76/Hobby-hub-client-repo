@@ -11,13 +11,16 @@ import Home from './pages/Home.jsx';
 import Login from './components/Login.jsx';
 import Register from './components/Register.jsx';
 import AuthProvider from './Contexts/AuthProvider.jsx';
+import PrivateRoute from './Contexts/PrivateRouter.jsx';
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component:HomeLayout,
     children:[
-      { index: true, Component: Home },
+      { index: true, element: <PrivateRoute>
+        <Home></Home>
+      </PrivateRoute> },
       {
         path:"/login",
         Component:Login

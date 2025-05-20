@@ -1,12 +1,29 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link } from 'react-router';
+import { AuthContext } from '../Contexts/AuthProvider';
 
 const Login = () => {
 
+const {signIn} = use(AuthContext)
 
-
-const handleLogin = () =>{
-    console.log("login successfully");
+const handleLogin = (e) =>{
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+     signIn(email,password)
+        .then(result =>{
+            const user = result.user;
+            console.log(user);
+            alert("login successfully")
+            // Navigate(`${location.state? location.state : "/"}`)
+        })
+        .catch((error) =>{
+            const errorCode = error.code ;
+            const errorMessage = error.message;
+            console.log(errorCode,errorMessage);
+            alert(errorCode,errorMessage);
+        })
 }
 
     return (

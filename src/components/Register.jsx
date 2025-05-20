@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { AuthContext } from '../Contexts/AuthProvider';
 
 const Register = () => {
-    const {createUser} = use(AuthContext);
+    const {createUser,setUser} = use(AuthContext);
     // console.log(createUser);
 
     const handleRegister = e => {
@@ -21,7 +21,8 @@ const Register = () => {
             .then((result) => {
                 // Signed up 
                 const user = result.user;
-                console.log(user)
+                // console.log(user)
+                setUser(user)
             })
             .catch((error) => {
                 // const errorCode = error.code;
