@@ -1,20 +1,29 @@
 import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../Contexts/AuthProvider';
+import { FaUserCircle } from 'react-icons/fa';
+import Swal from 'sweetalert2';
 
 const Navbar = () => {
 
-     const handleLogout = () => {
-    // console.log("logout");
-    logOut().then(() => {
-      // here the follow the log out documentation from firebase authentication
-      alert("logged out successfully")
-    }).catch((error) => {
-      console.log(error);
-    });
-  }; 
+    const handleLogout = () => {
+        // console.log("logout");
+        logOut().then(() => {
+            // here the follow the log out documentation from firebase authentication
+             Swal.fire({
+                                            position: "top-end",
+                                            icon: "success",
+                                            title: "Logout Successfully.",
+                                            showConfirmButton: false,
+                                            timer: 1500
+                                        });
+        }).catch((error) => {
+            console.log(error);
+        });
+    };
 
-    const { user,logOut } = use(AuthContext)
+    const { user, logOut } = use(AuthContext)
+    console.log(user);
     return (
         <div>
             <div className="navbar bg-base-100 shadow-sm">
@@ -32,7 +41,7 @@ const Navbar = () => {
 
                         </ul>
                     </div>
-                    <a className="btn btn-ghost text-xl">daisyUI</a>
+                    <a className="btn btn-ghost text-xl">HobbyHub </a>
                     <h1>{user && user.email}</h1>
                 </div>
                 <div className="navbar-center hidden lg:flex ">
@@ -45,19 +54,29 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <NavLink className="navbar-end" to='/login'>
-                {/* <a className="btn">Login</a> */}
+                    {/* <a className="btn">Login</a> */}
+                    {user && user.photoURL  ? (
+                        <img
+                            className="w-10 h-10 rounded-full"
+                            src={user.photoURL }
+                            alt="User"
+                        />
+                    ) : (
+                        <FaUserCircle className="w-10 h-10 text-gray-600" />
+                    )}
 
-                 {
-                    user ? <button
-                        //   onClick={handleLogout}
-                        className='btn btn-primary px-10' onClick={handleLogout}>LogOut</button> : <span className='flex items-center  gap-1'>
-                        <Link to='/login'> <button className='btn btn-primary'>Login</button> </Link>
 
-                    </span>
-                }
+                    {
+                        user ? <button
+                            //   onClick={handleLogout}
+                            className='btn btn-primary px-10' onClick={handleLogout}>LogOut</button> : <span className='flex items-center  gap-1'>
+                            <Link to='/login'> <button className='btn btn-primary'>Login</button> </Link>
 
-            </NavLink>
-                 
+                        </span>
+                    }
+
+                </NavLink>
+
             </div>
         </div>
     );

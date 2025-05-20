@@ -1,14 +1,16 @@
-import React, { use } from 'react';
-import { Link } from 'react-router';
+import React, { use, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Contexts/AuthProvider';
+import Swal from 'sweetalert2';
+
 
 const Register = () => {
-    const {createUser,setUser} = use(AuthContext);
+    const { createUser, setUser ,updateUser} = use(AuthContext);
+    const [error, setError] = useState("");
     // console.log(createUser);
-
+     const Navigate = useNavigate();
     const handleRegister = e => {
         e.preventDefault();
-
 
 
         const form = e.target;
@@ -17,12 +19,43 @@ const Register = () => {
         const email = form.email.value;
         const password = form.password.value;
         console.log(name, password, email, photo);
-         createUser(email, password)
+
+        const hasUppercase = /[A-Z]/.test(password);
+        const hasLowercase = /[a-z]/.test(password);
+        const isLongEnough = password.length >= 6;
+
+        if (!hasUppercase || !hasLowercase || !isLongEnough) {
+            if (!hasUppercase) {
+                setError("Password must contain at least one uppercase letter.");
+            } else if (!hasLowercase) {
+                setError("Password must contain at least one lowercase letter.");
+            } else {
+                setError("Password must be at least 6 characters long.");
+            }
+            return; // Stop registration
+        }
+
+        setError("")
+
+        createUser(email, password)
             .then((result) => {
                 // Signed up 
                 const user = result.user;
+                 updateUser({ displayName: name, photoURL: photo })
+                    .then(() => {
+                        setUser({ ...user, displayName: name, photoURL: photo });
+                       
+                        Navigate(`${location.state ? location.state : "/"}`)
+                    })
                 // console.log(user)
                 setUser(user)
+                Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "Registration Successfully.",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
             })
             .catch((error) => {
                 // const errorCode = error.code;
@@ -68,7 +101,7 @@ const Register = () => {
                             required
                             placeholder="Password" />
 
-                        {/* {error && <p className="text-red-600 mt-2 font-medium">{error}</p>} */}
+                        {error && <p className="text-red-600 mt-2 font-medium">{error}</p>}
 
                         <div>Accept Term & Conditions</div>
 

@@ -1,6 +1,7 @@
 import React, { use } from 'react';
 import { Link } from 'react-router';
 import { AuthContext } from '../Contexts/AuthProvider';
+import Swal from 'sweetalert2';
 
 const Login = () => {
 
@@ -15,7 +16,13 @@ const handleLogin = (e) =>{
         .then(result =>{
             const user = result.user;
             console.log(user);
-            alert("login successfully")
+            Swal.fire({
+                                position: "top-end",
+                                icon: "success",
+                                title: "Login Successfully.",
+                                showConfirmButton: false,
+                                timer: 1500
+                            });
             // Navigate(`${location.state? location.state : "/"}`)
         })
         .catch((error) =>{
