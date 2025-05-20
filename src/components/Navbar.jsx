@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link, NavLink } from 'react-router';
 
 const Navbar = () => {
     return (
@@ -27,9 +28,9 @@ const Navbar = () => {
                     <li><a>My Groups</a></li>
                 </ul>
             </div>
-            <div className="navbar-end">
-                <a className="btn">Button</a>
-            </div>
+            <NavLink className="navbar-end" to='/login'>
+                <a className="btn">Login</a>
+            </NavLink>
         </div>
     );
 };
