@@ -10,13 +10,13 @@ const Navbar = () => {
         // console.log("logout");
         logOut().then(() => {
             // here the follow the log out documentation from firebase authentication
-             Swal.fire({
-                                            position: "top-end",
-                                            icon: "success",
-                                            title: "Logout Successfully.",
-                                            showConfirmButton: false,
-                                            timer: 1500
-                                        });
+            Swal.fire({
+                position: "top-end",
+                icon: "success",
+                title: "Logout Successfully.",
+                showConfirmButton: false,
+                timer: 1500
+            });
         }).catch((error) => {
             console.log(error);
         });
@@ -49,32 +49,47 @@ const Navbar = () => {
                     <ul className="menu menu-horizontal px-1">
                         <Link to='/'><li><a>Home</a></li></Link>
                         <li><a>All Groups</a></li>
-                        <li><a>Create Group</a></li>
-                        <li><a>My Groups</a></li>
+                         <Link to='/creategroup'><li><a>Create-Group</a></li></Link>
+                        <Link to='/mygroup'><li><a>My-Group</a></li></Link>
                     </ul>
                 </div>
                 <NavLink className="navbar-end" to='/login'>
-                    {/* <a className="btn">Login</a> */}
-                    {user && user.photoURL  ? (
-                        <img
-                            className="w-10 h-10 rounded-full"
-                            src={user.photoURL }
-                            alt="User"
-                        />
-                    ) : (
-                        <FaUserCircle className="w-10 h-10 text-gray-600" />
-                    )}
+
+                    <div className='flex gap-4'>
+                        <div className="relative group">
+                            {user && user.photoURL ? (
+                                <img
+                                    className="w-10 h-10 rounded-full"
+                                    src={user.photoURL}
+                                    alt="User"
+                                />
+                            ) : (
+                                <FaUserCircle className="w-10 h-10 text-gray-600" />
+                            )}
+                            {user?.displayName && (
+                                <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black text-white text-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-200 z-50">
+                                    {user.displayName}
+                                </div>
+                            )}
 
 
-                    {
-                        user ? <button
-                            //   onClick={handleLogout}
-                            className='btn btn-primary px-10' onClick={handleLogout}>LogOut</button> : <span className='flex items-center  gap-1'>
-                            <Link to='/login'> <button className='btn btn-primary'>Login</button> </Link>
 
-                        </span>
-                    }
+                        </div>
 
+                        <div>
+
+                            {
+                                user ? <button
+                                    //   onClick={handleLogout}
+                                    className='btn btn-primary px-10' onClick={handleLogout}>LogOut</button> : <span className='flex items-center  gap-1'>
+                                    <Link to='/login'> <button className='btn btn-primary'>Login</button> </Link>
+
+                                </span>
+                            }
+                        </div>
+
+
+                    </div>
                 </NavLink>
 
             </div>

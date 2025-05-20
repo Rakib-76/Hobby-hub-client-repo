@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { Component, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
@@ -12,15 +12,17 @@ import Login from './components/Login.jsx';
 import Register from './components/Register.jsx';
 import AuthProvider from './Contexts/AuthProvider.jsx';
 import PrivateRoute from './Contexts/PrivateRouter.jsx';
+import CreateGroup from './pages/CreateGroup.jsx';
+import MyGroup from './pages/MyGroup.jsx';
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component:HomeLayout,
     children:[
-      { index: true, element: <PrivateRoute>
-        <Home></Home>
-      </PrivateRoute> },
+      { index: true, Component:Home},
+      
+      
       {
         path:"/login",
         Component:Login
@@ -28,6 +30,18 @@ const router = createBrowserRouter([
       {
         path:"/register",
         Component:Register
+      },
+      {
+        path:"/creategroup",
+        element:<PrivateRoute>
+          <CreateGroup></CreateGroup>
+        </PrivateRoute>
+      },
+      {
+        path:"/mygroup",
+        element:<PrivateRoute>
+         <MyGroup></MyGroup>
+        </PrivateRoute>
       },
    
     ]

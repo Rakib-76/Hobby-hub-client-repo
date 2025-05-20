@@ -1,10 +1,10 @@
 import React, { use } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Contexts/AuthProvider';
 import Swal from 'sweetalert2';
 
 const Login = () => {
-
+const Navigate  = useNavigate();
 const {signIn} = use(AuthContext)
 
 const handleLogin = (e) =>{
@@ -16,6 +16,7 @@ const handleLogin = (e) =>{
         .then(result =>{
             const user = result.user;
             console.log(user);
+             Navigate(`${location.state? location.state : "/"}`)
             Swal.fire({
                                 position: "top-end",
                                 icon: "success",
