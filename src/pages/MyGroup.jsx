@@ -1,9 +1,12 @@
 import React from 'react';
+import Home from './FeatureGroup';
+import FeatureGroup from './FeatureGroup';
+
 
 const MyGroup = () => {
     return (
         <div>
-            <h1>Here i see my group</h1>
+          <FeatureGroup></FeatureGroup>
         </div>
     );
 };

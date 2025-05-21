@@ -14,13 +14,18 @@ import AuthProvider from './Contexts/AuthProvider.jsx';
 import PrivateRoute from './Contexts/PrivateRouter.jsx';
 import CreateGroup from './pages/CreateGroup.jsx';
 import MyGroup from './pages/MyGroup.jsx';
+import FeaturedGroups from './pages/FeatureGroup.jsx';
+import DetailsGroup from './pages/DetailsGroup.jsx';
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component:HomeLayout,
     children:[
-      { index: true, Component:Home},
+      { index: true,
+       
+       Component:Home
+        },
       
       
       {
@@ -31,6 +36,7 @@ const router = createBrowserRouter([
         path:"/register",
         Component:Register
       },
+     
       {
         path:"/creategroup",
         element:<PrivateRoute>
@@ -39,9 +45,15 @@ const router = createBrowserRouter([
       },
       {
         path:"/mygroup",
+          loader: () => fetch('http://localhost:3000/groups'),
         element:<PrivateRoute>
          <MyGroup></MyGroup>
         </PrivateRoute>
+      },
+       {
+        path: "/detailsGroup/:id",
+        loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+        Component: DetailsGroup
       },
    
     ]
