@@ -53,6 +53,7 @@ const router = createBrowserRouter([
       {
         path:"/mygroup",
         
+         loader: ({params}) => fetch(`http://localhost:3000/groups?email=${params.email}`),
         element:<PrivateRoute>
          <MyGroup></MyGroup>
         </PrivateRoute>

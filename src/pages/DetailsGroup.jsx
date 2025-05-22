@@ -19,7 +19,7 @@ const DetailsGroup = () => {
 
 
   return (
-    <div className="card bg-base-100 w-96 shadow-sm">
+    <div className="card bg-base-100 max-w-96 mx-auto shadow-sm">
       <figure className="px-10 pt-10">
         <img
           src={photo}
@@ -36,7 +36,7 @@ const DetailsGroup = () => {
         <p><span className='font-bold'>Email:</span>{email}</p>
         <p><span className='font-bold'>Date:</span>{date}</p>
         <div className="card-actions">
-          <button className="btn btn-primary">Buy Now</button>
+          <button className="btn btn-primary">Join Now</button>
         </div>
       </div>
     </div>
