@@ -48,7 +48,9 @@ const Navbar = () => {
 
                     <ul className="menu menu-horizontal px-1">
                         <Link to='/'><li><a>Home</a></li></Link>
-                        <li><a>All Groups</a></li>
+                       <Link to='/groups'>
+                         <li ><a>All Groups</a></li>
+                       </Link>
                          <Link to='/creategroup'><li><a>Create-Group</a></li></Link>
                         <Link to='/mygroup'><li><a>My-Group</a></li></Link>
                     </ul>

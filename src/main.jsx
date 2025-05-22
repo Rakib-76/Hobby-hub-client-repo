@@ -16,6 +16,7 @@ import CreateGroup from './pages/CreateGroup.jsx';
 import MyGroup from './pages/MyGroup.jsx';
 import FeaturedGroups from './pages/FeatureGroup.jsx';
 import DetailsGroup from './pages/DetailsGroup.jsx';
+import FeatureGroup from './pages/FeatureGroup.jsx';
 
 const router = createBrowserRouter([
   {
@@ -23,8 +24,14 @@ const router = createBrowserRouter([
     Component:HomeLayout,
     children:[
       { index: true,
-       
+        loader: () => fetch('http://localhost:3000/groups'),
        Component:Home
+        },
+
+        {
+          path:'/groups',
+          loader: () => fetch('http://localhost:3000/groups'),
+          Component:FeatureGroup
         },
       
       
@@ -45,7 +52,7 @@ const router = createBrowserRouter([
       },
       {
         path:"/mygroup",
-          loader: () => fetch('http://localhost:3000/groups'),
+        
         element:<PrivateRoute>
          <MyGroup></MyGroup>
         </PrivateRoute>

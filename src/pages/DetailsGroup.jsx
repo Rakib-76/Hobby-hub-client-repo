@@ -2,31 +2,45 @@ import React from 'react';
 import { useLoaderData } from 'react-router';
 
 const DetailsGroup = () => {
-    const group = useLoaderData();
-    
-    console.log(group);
-    const { groupName, hobbyCategory, description, meetingLocation, maxMembers, startDate, imageUrl, userName, userEmail } = group;
+  const group = useLoaderData();
+  console.log(group);
 
-    return (
-        <div className='mt-10'>
+  const {
+    name,
+    category,
+    description,
+    meetingLocation,
+    members,
+    date,
+    photo,
+    username,
+    email,
+  } = group;
 
-            <div className="card bg-[#25262a] text-primary-content w-full">
-                <div className="card-body">
-                    <h2 className="card-title">Name:{groupName}</h2>
-                    <h2 className="card-title">Category:{hobbyCategory}</h2>
-                    <p>Description:{description}</p>
-                    
-                    <p>Meeting-Location:{meetingLocation}</p>
-                    <p>Max-Members:{maxMembers}</p>
-                    <p>Date:{startDate}</p>
-                    <div className="card-actions justify-end">
-                        <button className="btn">Join Now</button>
-                    </div>
-                </div>
-            </div>
 
+  return (
+    <div className="card bg-base-100 w-96 shadow-sm">
+      <figure className="px-10 pt-10">
+        <img
+          src={photo}
+          alt="Photo"
+          className="rounded-xl" />
+      </figure>
+      <div className="card-body items-center text-center">
+        <h2 className="card-title">Name:{name}</h2>
+        <p ><span className='font-bold'>Category:</span>{category}</p>
+        <p><span className='font-bold'>Description:</span>{description}</p>
+        <p><span className='font-bold'>eeting-Location:</span>{meetingLocation}</p>
+        <p><span className='font-bold'>Members:</span>{members}</p>
+        <p><span className='font-bold'>Username:</span>{username}</p>
+        <p><span className='font-bold'>Email:</span>{email}</p>
+        <p><span className='font-bold'>Date:</span>{date}</p>
+        <div className="card-actions">
+          <button className="btn btn-primary">Buy Now</button>
         </div>
-    );
+      </div>
+    </div>
+  );
 };
 
 export default DetailsGroup;

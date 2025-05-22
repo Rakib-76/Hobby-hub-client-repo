@@ -6,7 +6,7 @@ import FeatureGroup from './FeatureGroup';
 const MyGroup = () => {
     return (
         <div>
-          <FeatureGroup></FeatureGroup>
+          {/* <FeatureGroup></FeatureGroup> */}
         </div>
     );
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-// import FeaturedGroups from './FeatureGroup';
+import FeaturedGroups from './FeatureGroup';
 
 const Home = () => {
   return (
@@ -39,7 +39,7 @@ const Home = () => {
 
 
       <section>
-          {/* <FeaturedGroups></FeaturedGroups> */}
+          <FeaturedGroups></FeaturedGroups>
       </section>
 
     </div>
