@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router';
 import Swal from 'sweetalert2';
 
 
@@ -75,7 +76,9 @@ const MyGroupCard = ({ group, groups,setGroups}) => {
                 <p><span className='font-bold'>Email:</span>{email}</p>
                 <p><span className='font-bold'>Date:</span>{date}</p>
                 <div className="card-actions">
+                   <Link to={`/updategroup/${_id}`}>
                     <button className="btn btn-primary">Update</button>
+                   </Link>
                     <button className="btn btn-primary" onClick={() => handleDeleteGroup(_id)}>Delete</button>
                 </div>
             </div>

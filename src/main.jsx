@@ -17,6 +17,7 @@ import MyGroup from './pages/MyGroup.jsx';
 import FeaturedGroups from './pages/FeatureGroup.jsx';
 import DetailsGroup from './pages/DetailsGroup.jsx';
 import FeatureGroup from './pages/FeatureGroup.jsx';
+import UpdateGroup from './pages/UpdatedGroup.jsx';
 
 const router = createBrowserRouter([
   {
@@ -57,6 +58,11 @@ const router = createBrowserRouter([
         element:<PrivateRoute>
          <MyGroup></MyGroup>
         </PrivateRoute>
+      },
+        {
+        path: "/updategroup/:id",
+        loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+        Component: UpdateGroup
       },
        {
         path: "/detailsGroup/:id",
