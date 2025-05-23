@@ -1,5 +1,7 @@
 import React from 'react';
 import FeaturedGroups from './FeatureGroup';
+import MyGroupsPage from './MyGroup';
+import FeaturedCard from './FeaturedCard';
 
 const Home = () => {
   return (
@@ -40,6 +42,9 @@ const Home = () => {
 
       <section>
           <FeaturedGroups></FeaturedGroups>
+          {/* <MyGroupsPage></MyGroupsPage> */}
+          {/* <FeaturedCard></FeaturedCard> */}
+      
       </section>
 
     </div>
