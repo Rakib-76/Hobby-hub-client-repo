@@ -5,7 +5,7 @@ import MyGroupCard from './MyGroupCard';
 const MyGroupsPage = () => {
     const loadedGroups = useLoaderData();
     // console.log(loadedGroups);
-    const [groups, setGroups] = useState([loadedGroups]);
+    const [groups, setGroups] = useState(loadedGroups);
     console.log(groups);
     
     // console.log(groups);

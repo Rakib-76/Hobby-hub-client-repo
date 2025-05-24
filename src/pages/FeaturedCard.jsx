@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 import Swal from 'sweetalert2';
 
 const FeaturedCard = ({ group, groups, setGroups }) => {
-    const { _id, name,category, photo } = group;
+    const {  name,category, photo } = group;
     console.log(group);
 
     
