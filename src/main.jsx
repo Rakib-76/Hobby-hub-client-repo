@@ -22,67 +22,72 @@ import UpdateGroup from './pages/UpdatedGroup.jsx';
 const router = createBrowserRouter([
   {
     path: "/",
-    Component:HomeLayout,
-    children:[
-      { index: true,
+    Component: HomeLayout,
+    children: [
+      {
+        index: true,
         loader: () => fetch('https://tenth-assignment-server-phi.vercel.app/groups'),
-       Component:Home
-        },
+        Component: Home
+      },
 
-        {
-          path:'/groups',
-          loader: () => fetch('https://tenth-assignment-server-phi.vercel.app/groups'),
-          Component:FeatureGroup
-        },
-      
-      
       {
-        path:"/login",
-        Component:Login
+        path: '/groups',
+        loader: () => fetch('https://tenth-assignment-server-phi.vercel.app/groups'),
+        Component: FeatureGroup
+      },
+
+
+      {
+        path: "/login",
+        Component: Login
       },
       {
-        path:"/register",
-        Component:Register
+        path: "/register",
+        Component: Register
       },
-     
+
       {
-        path:"/creategroup",
-        element:<PrivateRoute>
+        path: "/creategroup",
+        element: <PrivateRoute>
           <CreateGroup></CreateGroup>
         </PrivateRoute>
       },
       {
-        path:"/mygroup",
-        
-         loader: ({params}) => fetch(`https://tenth-assignment-server-phi.vercel.app/groups?email=${params.email}`),
-        element:<PrivateRoute>
-         <MyGroup></MyGroup>
+        path: "/mygroup",
+
+        loader: ({ params }) => fetch(`https://tenth-assignment-server-phi.vercel.app/groups?email=${params.email}`),
+        element: <PrivateRoute>
+          <MyGroup></MyGroup>
         </PrivateRoute>
       },
-        {
+      {
         path: "/updategroup/:id",
         loader: ({ params }) => fetch(`https://tenth-assignment-server-phi.vercel.app/groups/${params.id}`),
         Component: UpdateGroup
       },
-       {
+      {
         path: "/detailsGroup/:id",
         loader: ({ params }) => fetch(`https://tenth-assignment-server-phi.vercel.app/groups/${params.id}`),
         Component: DetailsGroup
       },
-   
+      {
+        path: "/*",
+        element: <h2>Error404</h2>,
+      },
+
     ]
 
   },
 
-     
+
 ]);
 
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-   <AuthProvider>
-       <RouterProvider router={router} />
-   </AuthProvider>
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 )
