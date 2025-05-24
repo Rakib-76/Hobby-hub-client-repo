@@ -34,7 +34,7 @@ const MyGroupCard = ({ group, groups,setGroups}) => {
             if (result.isConfirmed) {
 
 
-                fetch(`http://localhost:3000/groups/${_id}`, {
+                fetch(`https://tenth-assignment-server-phi.vercel.app/groups/${_id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())

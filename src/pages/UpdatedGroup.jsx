@@ -35,7 +35,7 @@ const UpdateGroup = () => {
         updateGroup.category = selectedCategory;
         console.log(updateGroup);
 
-        fetch(`http://localhost:3000/groups/${_id}`, {
+        fetch(`https://tenth-assignment-server-phi.vercel.app/groups/${_id}`, {
             method: 'PUT',
             headers: {
                 'content-type': 'application/json'

@@ -25,13 +25,13 @@ const router = createBrowserRouter([
     Component:HomeLayout,
     children:[
       { index: true,
-        loader: () => fetch('http://localhost:3000/groups'),
+        loader: () => fetch('https://tenth-assignment-server-phi.vercel.app/groups'),
        Component:Home
         },
 
         {
           path:'/groups',
-          loader: () => fetch('http://localhost:3000/groups'),
+          loader: () => fetch('https://tenth-assignment-server-phi.vercel.app/groups'),
           Component:FeatureGroup
         },
       
@@ -54,19 +54,19 @@ const router = createBrowserRouter([
       {
         path:"/mygroup",
         
-         loader: ({params}) => fetch(`http://localhost:3000/groups?email=${params.email}`),
+         loader: ({params}) => fetch(`https://tenth-assignment-server-phi.vercel.app/groups?email=${params.email}`),
         element:<PrivateRoute>
          <MyGroup></MyGroup>
         </PrivateRoute>
       },
         {
         path: "/updategroup/:id",
-        loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+        loader: ({ params }) => fetch(`https://tenth-assignment-server-phi.vercel.app/groups/${params.id}`),
         Component: UpdateGroup
       },
        {
         path: "/detailsGroup/:id",
-        loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+        loader: ({ params }) => fetch(`https://tenth-assignment-server-phi.vercel.app/groups/${params.id}`),
         Component: DetailsGroup
       },
    

@@ -27,7 +27,7 @@ const CreateGroup = () => {
 
         console.log(groupData);
         // Backend e pathano code ekhane add korbe
-        fetch('http://localhost:3000/groups', {
+        fetch('https://tenth-assignment-server-phi.vercel.app/groups', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'

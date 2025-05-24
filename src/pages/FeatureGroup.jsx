@@ -5,9 +5,9 @@ import FeaturedCard from './FeaturedCard';
 
 const FeatureGroup = () => {
     const initialGroups = useLoaderData();
-    console.log(initialGroups);
-    const [groups, setGroups] = useState(initialGroups);
-    console.log(groups);
+    // console.log(initialGroups);
+    const [groups, setGroups] = useState([initialGroups]);
+    // console.log(groups);
     return (
         <div className="overflow-x-auto mt-10 p-5">
             <table className="table w-full">
